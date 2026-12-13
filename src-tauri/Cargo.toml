@@ -1,0 +1,40 @@
+[package]
+name = "db-tools"
+version = "0.1.0"
+description = "IntelliJ-style MySQL / MariaDB client"
+authors = ["nice7677"]
+license = "MIT"
+edition = "2024"
+
+[lib]
+# The `_lib` suffix keeps the lib name from clashing with the bin name (matters on Windows).
+name = "db_tools_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-dialog = "2"
+# pure-Rust driver for MySQL and MariaDB; rustls + ring builds without a C toolchain setup on every platform
+mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust", "rustls-tls", "ring", "tls12"] }
+# OS keychain: macOS Keychain, Windows Credential Manager, Secret Service on Linux
+keyring = "4"
+tokio = { version = "1", features = ["sync", "time", "fs", "io-util", "rt", "macros"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+# mock runtime: lets tests/ipc_it.rs call the commands through Tauri's IPC layer without a window
+tauri = { version = "2", features = ["test"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fd4a7"/>
+      <stop offset="0.45" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#frame)"/>
+  <rect x="170" y="170" width="684" height="684" rx="128" fill="#1e1f22"/>
+  <g fill="none" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+    <!-- cylinder sides and base -->
+    <path d="M322 372 V652 C322 694 407 728 512 728 C617 728 702 694 702 652 V372" stroke="#ffffff"/>
+    <!-- lower and middle bands -->
+    <path d="M322 559 C322 601 407 635 512 635 C617 635 702 601 702 559" stroke="#4a8af4"/>
+    <path d="M322 466 C322 508 407 542 512 542 C617 542 702 508 702 466" stroke="#e0b05c"/>
+    <!-- top disk -->
+    <ellipse cx="512" cy="372" rx="190" ry="76" stroke="#5fb865" fill="#1e1f22"/>
+  </g>
+</svg>

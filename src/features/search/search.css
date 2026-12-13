@@ -1,0 +1,39 @@
+.fs-root { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.fs-form {
+  flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.fs-form input[type="text"] { height: 28px; padding: 0 8px 0 28px; font-family: var(--font-mono); font-size: 12px; width: 100%; }
+.fs-form select, .fs-form input[type="number"] { height: 28px; padding: 0 6px; }
+.fs-form .btn { height: 28px; }
+.fs-body { flex: 1; min-height: 0; display: flex; }
+
+.fs-scope { flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
+.fs-scope-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 6px 10px 4px 12px; font-size: 12px; }
+.fs-scope-list { flex: 1; min-height: 0; overflow: auto; padding-bottom: 6px; }
+.fs-item { display: flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 10px 0 12px; cursor: default; }
+.fs-item:hover { background: var(--row-hover); }
+.fs-item.linked { cursor: pointer; }
+.fs-item input { accent-color: var(--accent); margin: 0; flex-shrink: 0; }
+.fs-item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-item-state { flex-shrink: 0; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; }
+.fs-item-state.hit { color: var(--accent); font-weight: 600; }
+.fs-item-state.err { color: var(--error); }
+.fs-item-error { padding: 0 10px 4px 50px; font-size: 11px; color: var(--error); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+
+.fs-results { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg); }
+.fs-summary { flex-shrink: 0; height: 28px; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.fs-progress { height: 2px; flex-shrink: 0; background: var(--border); }
+.fs-progress > div { height: 100%; background: var(--accent); transition: width .15s; }
+.fs-sections { flex: 1; min-height: 0; overflow: auto; }
+.fs-section { border-bottom: 1px solid var(--border); }
+.fs-section-head {
+  position: sticky; top: 0; z-index: 6; height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 6px;
+  background: var(--panel-alt); border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap;
+}
+.fs-section-head:hover { background: var(--hover); }
+.fs-section-grid { display: flex; flex-direction: column; }
+.fs-hint { flex: 1; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--text-muted); line-height: 1.6; }
+/* a single matching table gets the whole pane */
+.fs-section.fill { height: 100%; display: flex; flex-direction: column; border-bottom: none; }
+.fs-section.fill .fs-section-grid { flex: 1; min-height: 0; }

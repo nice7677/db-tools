@@ -1,0 +1,108 @@
+/* App shell, Database tree, Data Sources dialog, Go to Table (Track B). Colours come from theme/tokens.css only. */
+
+/* ── toolbar / status bar ─────────────────────────────────────────────── */
+.app-toolbar {
+  height: 40px; background: var(--panel); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 8px; gap: 4px; flex-shrink: 0;
+}
+.app-badge {
+  width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--graph-5), var(--accent) 60%, var(--graph-3));
+}
+.app-statusbar {
+  height: 24px; background: var(--panel); border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 10px; gap: 14px; font-size: 12px; flex-shrink: 0; white-space: nowrap;
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+.ro-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; height: 16px; border-radius: 8px; font-size: 11px; font-weight: 600;
+  color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 55%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+}
+.tool-sep { width: 1px; height: 16px; background: var(--border-strong); margin: 0 4px; flex-shrink: 0; }
+.icon-btn.tool-btn { height: 24px; min-width: 24px; padding: 0 4px; }
+
+/* ── editor tabs ──────────────────────────────────────────────────────── */
+.editor-tabbar {
+  display: flex; height: 34px; background: var(--bg); border-bottom: 1px solid var(--border);
+  overflow-x: auto; overflow-y: hidden; flex-shrink: 0; scrollbar-width: none;
+}
+.editor-tabbar::-webkit-scrollbar { display: none; }
+.editor-tab {
+  display: flex; align-items: center; gap: 6px; padding: 0 6px 0 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  border-bottom: 2px solid transparent; color: var(--text-muted);
+}
+.editor-tab:hover { background: var(--row-hover); color: var(--text); }
+.editor-tab.active { border-bottom-color: var(--accent); color: var(--text); }
+.editor-tab .tab-close { height: 18px; min-width: 18px; padding: 0; opacity: 0; }
+.editor-tab:hover .tab-close, .editor-tab.active .tab-close { opacity: 1; }
+.tab-banner {
+  display: flex; align-items: center; gap: 8px; padding: 5px 12px; font-size: 12px; flex-shrink: 0;
+  background: color-mix(in srgb, var(--warning) 12%, transparent); border-bottom: 1px solid var(--border);
+}
+.tab-toolbar {
+  height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 6px 0 12px; flex-shrink: 0;
+  border-bottom: 1px solid var(--border); background: var(--bg); white-space: nowrap;
+}
+.tab-toolbar .icon-btn { height: 24px; }
+
+/* ── database tree ────────────────────────────────────────────────────── */
+.tree-row { gap: 5px; }
+.tree-row.placeholder { cursor: default; }
+.tree-row.placeholder:hover { background: transparent; }
+.tree-chevron { width: 14px; height: 100%; display: inline-flex; align-items: center; flex-shrink: 0; }
+.tree-hint { font-size: 12px; margin-left: 2px; }
+.tree-link { color: var(--accent); cursor: pointer; margin-left: 4px; flex-shrink: 0; }
+.tree-link:hover { text-decoration: underline; }
+.ds-dot {
+  position: absolute; right: -2px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%;
+  border: 1.5px solid var(--panel); box-sizing: content-box;
+}
+.speed-hl { background: color-mix(in srgb, var(--warning) 38%, transparent); border-radius: 2px; }
+.speed-search {
+  /* sits over the tool window header (like IntelliJ), so it never hides a row */
+  position: absolute; top: -28px; left: 8px; max-width: calc(100% - 16px); z-index: 6;
+  display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; font-size: 12px;
+  background: var(--tooltip-bg); border: 1px solid var(--border-strong); border-radius: 5px; box-shadow: 0 4px 12px var(--shadow);
+  white-space: nowrap; overflow: hidden;
+}
+
+/* ── data sources dialog ──────────────────────────────────────────────── */
+.ds-dialog { display: flex; height: 440px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.ds-list { width: 220px; flex-shrink: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--panel-alt); }
+.ds-list-tools { display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+.ds-list-items { flex: 1; overflow: auto; padding: 4px 0; }
+.ds-form {
+  flex: 1; min-width: 0; overflow: auto; padding: 14px 18px; align-content: start;
+  display: grid; grid-template-columns: max-content 1fr; gap: 9px 12px; align-items: start;
+}
+.ds-label { color: var(--text); line-height: 26px; white-space: nowrap; }
+.ds-input { height: 26px; padding: 0 8px; }
+select.ds-input { padding: 0 4px; }
+.ds-input.invalid { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.ds-error { color: var(--error); font-size: 12px; margin-top: 3px; }
+.ds-note { color: var(--text-muted); font-size: 12px; line-height: 1.45; margin-top: -4px; }
+.ds-check { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+.ds-check input { margin: 0; width: 14px; height: 14px; accent-color: var(--accent); }
+.ds-rule { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 3px 0; }
+.ds-test { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 12px; min-height: 22px; margin-top: 6px; line-height: 20px; }
+.ds-link { border: none; background: none; padding: 0; color: var(--accent); cursor: pointer; white-space: nowrap; line-height: 20px; }
+.ds-link:hover:not(:disabled) { text-decoration: underline; }
+.ds-link:disabled { opacity: .5; cursor: default; }
+
+/* ── go to table ──────────────────────────────────────────────────────── */
+.goto-popup {
+  position: fixed; top: 72px; left: 50%; transform: translateX(-50%); width: 620px; max-width: calc(100vw - 40px); max-height: min(520px, calc(100vh - 110px));
+  display: flex; flex-direction: column; z-index: 850;
+  background: var(--panel); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 16px 48px var(--shadow);
+}
+.goto-input { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 40px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.goto-input input { flex: 1; min-width: 0; height: 28px; border: none; background: transparent; box-shadow: none; font-size: 14px; padding: 0; }
+.goto-input input:focus { border: none; box-shadow: none; }
+.goto-list { overflow: auto; padding: 4px 0; min-height: 0; }
+.goto-row { margin: 0 5px; border-radius: 4px; padding: 0 8px; gap: 6px; }
+.goto-row:hover { background: transparent; }
+.goto-row.goto-connect:hover { background: var(--row-hover); }
+.goto-hl { color: var(--accent-hover); font-weight: 600; }
+.goto-empty { padding: 12px 14px; }
+.goto-footer { display: flex; gap: 12px; padding: 5px 12px; font-size: 12px; border-top: 1px solid var(--border); flex-shrink: 0; white-space: nowrap; }

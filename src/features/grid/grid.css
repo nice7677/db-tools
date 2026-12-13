@@ -1,0 +1,126 @@
+/* Result grid, value viewer, find bar and the small shared pieces of the query tabs.
+   Colours come from theme/tokens.css only. */
+
+.g-root { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.g-body { flex: 1; min-width: 0; min-height: 0; display: flex; }
+.g-scroll { flex: 1; min-width: 0; min-height: 0; overflow: auto; outline: none; position: relative; background: var(--bg); }
+.g-canvas { position: relative; transition: opacity .12s; }
+.g-canvas.dimmed { opacity: .5; }
+
+.g-head { position: sticky; top: 0; z-index: 3; height: 26px; background: var(--panel); border-bottom: 1px solid var(--border-strong); }
+.g-corner {
+  position: sticky; left: 0; z-index: 4; height: 100%; background: var(--panel);
+  border-right: 1px solid var(--border-strong);
+}
+.g-hcell {
+  position: absolute; top: 0; height: 25px; display: flex; align-items: center; gap: 6px; padding: 0 8px;
+  border-right: 1px solid var(--border); font-size: 12px; white-space: nowrap; overflow: hidden; cursor: default;
+}
+.g-hcell.clickable { cursor: pointer; }
+.g-hcell:hover { background: var(--hover); }
+.g-hcell.colsel { background: var(--selection-inactive); }
+.g-hname { overflow: hidden; text-overflow: ellipsis; flex: 0 0 auto; max-width: 100%; }
+.g-hcell.sorted .g-hname { max-width: calc(100% - 26px); }
+.g-htype { color: var(--text-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+.g-hsort { display: inline-flex; align-items: center; color: var(--accent); font-size: 10px; flex-shrink: 0; font-weight: 600; margin: 0 -2px; }
+.g-resize { position: absolute; top: 0; width: 9px; height: 25px; cursor: col-resize; z-index: 1; }
+.g-resize:hover::after, .g-resize.dragging::after { content: ""; position: absolute; left: 4px; top: 0; width: 2px; height: 100%; background: var(--accent); }
+
+.g-row { position: absolute; left: 0; height: 22px; }
+.g-num {
+  position: sticky; left: 0; z-index: 2; height: 22px; line-height: 21px; padding: 0 8px 0 4px; text-align: right;
+  font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); background: var(--panel);
+  border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); cursor: default;
+}
+.g-num.sel { color: var(--text); background: var(--selection-inactive); }
+.g-cell {
+  position: absolute; top: 0; height: 22px; line-height: 21px; padding: 0 8px; font-family: var(--font-mono); font-size: 12px;
+  white-space: pre; overflow: hidden; text-overflow: ellipsis; cursor: default;
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.g-row:hover > .g-cell { background: var(--row-hover); }
+.g-cell.num { text-align: right; }
+.g-cell.null { color: var(--text-dim); font-style: italic; }
+.g-cell.hit { background: color-mix(in srgb, var(--warning) 20%, transparent); }
+.g-row:hover > .g-cell.hit { background: color-mix(in srgb, var(--warning) 26%, transparent); }
+.g-hit { background: color-mix(in srgb, var(--warning) 48%, transparent); border-radius: 2px; }
+.g-cell.sel, .g-row:hover > .g-cell.sel { background: var(--selection-inactive); }
+.g-scroll:focus .g-cell.sel, .g-scroll:focus .g-row:hover > .g-cell.sel { background: var(--selection); }
+.g-cell.sel.hit, .g-scroll:focus .g-cell.sel.hit { background: color-mix(in srgb, var(--warning) 30%, var(--selection)); }
+.g-cell.cur { box-shadow: inset 0 0 0 2px var(--warning); }
+.g-cell.focus { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.g-scroll:focus .g-cell.focus { box-shadow: inset 0 0 0 1px var(--accent); }
+.g-empty { position: sticky; left: 0; padding: 28px 16px; text-align: center; color: var(--text-muted); }
+
+/* pending edits: tints are drawn as an image layer so the selection and hover colours stay visible underneath */
+.g-cell.mod { background-image: linear-gradient(color-mix(in srgb, var(--modified) 20%, transparent), color-mix(in srgb, var(--modified) 20%, transparent)); }
+.g-row.added > .g-cell { background-image: linear-gradient(color-mix(in srgb, var(--added) 17%, transparent), color-mix(in srgb, var(--added) 17%, transparent)); }
+.g-row.deleted > .g-cell {
+  background-image: linear-gradient(color-mix(in srgb, var(--error) 13%, transparent), color-mix(in srgb, var(--error) 13%, transparent));
+  color: var(--text-dim); text-decoration: line-through;
+}
+.g-row.added > .g-num { color: var(--added); font-weight: 600; }
+.g-row.deleted > .g-num { color: var(--error); }
+.g-editor {
+  position: absolute; z-index: 1; margin: 0; padding: 1px 7px; line-height: 18px; font-family: var(--font-mono); font-size: 12px;
+  border: 1px solid var(--accent); border-radius: 0; resize: none; white-space: pre; overflow: auto;
+  background: var(--bg); box-shadow: 0 0 0 1px var(--accent), 0 3px 10px var(--shadow);
+}
+.g-editor.num { text-align: right; }
+
+/* find bar */
+.g-find {
+  height: 32px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px;
+  background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.g-find input { height: 24px; width: 260px; padding: 0 8px 0 26px; font-family: var(--font-mono); font-size: 12px; }
+.g-find input.nomatch { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.g-find .icon-btn { height: 24px; min-width: 24px; padding: 0 4px; }
+.g-find-count { font-size: 12px; min-width: 76px; padding: 0 6px; color: var(--text-muted); white-space: nowrap; }
+
+/* value viewer */
+.g-viewer { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); flex-shrink: 0; }
+.g-viewer-head {
+  height: 32px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 10px;
+  background: var(--panel); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.g-viewer-head .icon-btn { height: 24px; min-width: 24px; padding: 0 4px; }
+.g-viewer-meta { height: 24px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 11px; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; }
+.g-viewer-text {
+  flex: 1; min-height: 0; margin: 0; padding: 8px 10px; overflow: auto; -webkit-user-select: text; user-select: text; cursor: text;
+  font-family: var(--font-mono); font-size: 12px; line-height: 18px; white-space: pre; tab-size: 4; outline: none;
+}
+.g-viewer-text.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.g-viewer-text.null { color: var(--text-dim); font-style: italic; -webkit-user-select: none; user-select: none; cursor: default; }
+.g-viewer-note { flex-shrink: 0; padding: 5px 10px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--panel); }
+
+/* shared toolbar pieces of the table / console / search tabs */
+.q-toolbar {
+  height: 34px; flex-shrink: 0; display: flex; align-items: center; gap: 2px; padding: 0 8px;
+  background: var(--panel); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+/* buttons keep their size; when the tab is narrow the status text on the right gives way */
+.q-toolbar > * { flex-shrink: 0; }
+.q-toolbar > .q-status { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.q-toolbar > .q-status > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.q-toolbar > .q-status > .spinner, .q-toolbar > .q-status > .q-badge, .q-toolbar > .q-status > .q-link { flex-shrink: 0; }
+.q-toolbar .icon-btn { height: 26px; min-width: 26px; }
+.q-toolbar select { height: 24px; padding: 0 4px; }
+.q-sep { width: 1px; height: 18px; background: var(--border-strong); margin: 0 6px; flex-shrink: 0; }
+.q-link { color: var(--accent); cursor: pointer; background: none; border: none; padding: 0; font: inherit; }
+.q-link:hover { text-decoration: underline; }
+.q-link:disabled { color: var(--text-dim); cursor: default; text-decoration: none; }
+.q-status { font-size: 12px; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+.q-banner {
+  flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: 12px;
+  background: color-mix(in srgb, var(--warning) 14%, var(--panel)); border-bottom: 1px solid var(--border);
+}
+.q-error {
+  flex-shrink: 0; padding: 5px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--error);
+  white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; max-height: 96px; overflow: auto;
+  border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--error) 7%, var(--bg));
+}
+.q-badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 10px; font-size: 11px;
+  color: var(--text-muted); border: 1px solid var(--border-strong);
+}

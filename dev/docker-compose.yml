@@ -1,0 +1,21 @@
+# Throwaway databases for development and backend integration tests.
+#   docker compose -f dev/docker-compose.yml up -d
+# root password: dbtools · sample schema: shop (dev/seed.sql)
+name: dbtools-dev
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: dbtools-test-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: dbtools
+    ports: ["127.0.0.1:4307:3306"]
+    volumes: ["./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro"]
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+  mysql:
+    image: mysql:8.4
+    container_name: dbtools-test-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: dbtools
+    ports: ["127.0.0.1:4308:3306"]
+    volumes: ["./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro"]
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]

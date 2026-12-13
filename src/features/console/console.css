@@ -1,0 +1,40 @@
+.cs-root { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.cs-editor { min-height: 60px; position: relative; overflow: hidden; }
+.cs-editor.fill { flex: 1; }
+.cs-flash { background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius: 2px; }
+.cs-run { color: var(--icon-green); }
+.cs-stop:not(:disabled) { color: var(--error); }
+.cs-label { font-size: 12px; color: var(--text-muted); margin: 0 4px 0 2px; }
+
+.cs-results { flex: 1; min-height: 80px; display: flex; flex-direction: column; background: var(--bg); }
+.cs-tabs {
+  height: 30px; flex-shrink: 0; display: flex; align-items: stretch; gap: 2px; padding: 0 8px;
+  background: var(--panel); border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden;
+}
+.cs-tab {
+  display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 12px; cursor: pointer; color: var(--text-muted);
+  border-bottom: 2px solid transparent; flex-shrink: 0; max-width: 220px;
+}
+.cs-tab:hover { color: var(--text); }
+.cs-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.cs-tabs-scroll { display: flex; align-items: stretch; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.cs-tabs-scroll::-webkit-scrollbar { display: none; }
+.cs-pane { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+
+.cs-output {
+  flex: 1; min-height: 0; overflow: auto; padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; line-height: 18px;
+  -webkit-user-select: text; user-select: text; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.cs-line { margin: 0; }
+.cs-line.sql { color: var(--text); margin-top: 6px; }
+.cs-line.sql:first-child { margin-top: 0; }
+.cs-line.ok { color: var(--text-muted); }
+.cs-line.info { color: var(--text-muted); }
+.cs-line.error { color: var(--error); }
+.cs-time { color: var(--text-dim); -webkit-user-select: none; user-select: none; }
+
+.cs-confirm-sql {
+  margin: 10px 0 0; padding: 8px 10px; max-height: 280px; overflow: auto; font-family: var(--font-mono); font-size: 12px; line-height: 18px;
+  white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+}
+.cs-confirm-sql > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
