@@ -113,8 +113,9 @@ jobs:
 
             ## First launch (unsigned builds)
             These builds are not code-signed yet.
-            - **macOS**: if it says the app can't be opened, right-click the app → **Open**, or run
+            - **macOS**: it says Apple could not verify the app. Run this once in Terminal, then open it again:
               `xattr -dr com.apple.quarantine /Applications/db-tools.app`
+              (or: System Settings → Privacy & Security → **Open Anyway**)
             - **Windows**: on the SmartScreen prompt choose **More info → Run anyway**
             - **Linux (AppImage)**: `chmod +x db-tools_*.AppImage`
 

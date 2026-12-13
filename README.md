@@ -45,6 +45,14 @@ A desktop MySQL / MariaDB client that brings IntelliJ IDEA's Database tools and 
 - With **Read-only** on, the backend rejects such statements before they are sent, and every connection of the data source runs `SET SESSION TRANSACTION READ ONLY`.
 - Values are handled as text end to end, so `BIGINT UNSIGNED` and wide `DECIMAL` values are never rounded.
 
+## Install
+
+Download the installer for your OS from [Releases](https://github.com/nice7677/db-tools/releases). The builds are not code-signed yet, so the first launch needs one extra step:
+
+- **macOS** — it says Apple could not verify the app. Run `xattr -dr com.apple.quarantine /Applications/db-tools.app` once in Terminal, or use System Settings → Privacy & Security → **Open Anyway**.
+- **Windows** — on the SmartScreen prompt choose **More info → Run anyway**.
+- **Linux (AppImage)** — `chmod +x db-tools_*.AppImage`.
+
 ## Themes
 
 Light is the default. Switch with the theme button in the toolbar (**Light / Dark / Sync with OS**). The choice is remembered.

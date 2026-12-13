@@ -45,6 +45,14 @@ IntelliJ IDEA의 Database 기능과 화면을 독립 앱으로 옮긴 MySQL / Ma
 - **Read-only**를 켜면 백엔드가 그런 문장을 보내기 전에 거부하고, 그 데이터 소스의 모든 접속에 `SET SESSION TRANSACTION READ ONLY`를 겁니다.
 - 값은 처음부터 끝까지 문자열로 다루므로 `BIGINT UNSIGNED`나 자릿수가 큰 `DECIMAL`이 반올림되지 않습니다.
 
+## 설치
+
+[Releases](https://github.com/nice7677/db-tools/releases)에서 OS에 맞는 설치 파일을 받습니다. 아직 코드 서명이 없어서 첫 실행 때 한 단계가 더 필요합니다.
+
+- **macOS**: "Apple은 악성 코드가 없음을 확인할 수 없습니다"라고 나옵니다. 터미널에서 `xattr -dr com.apple.quarantine /Applications/db-tools.app`을 한 번 실행하거나, 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**를 누릅니다.
+- **Windows**: SmartScreen 창에서 **추가 정보 → 실행**을 고릅니다.
+- **Linux (AppImage)**: `chmod +x db-tools_*.AppImage`
+
 ## 테마
 
 기본은 라이트입니다. 툴바의 테마 버튼에서 **Light / Dark / Sync with OS**를 고릅니다. 선택은 기억됩니다.
