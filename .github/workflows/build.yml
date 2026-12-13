@@ -1,0 +1,120 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+# a tag push (v*) creates a draft GitHub Release with the installers attached
+permissions:
+  contents: write
+
+# a newer push to the same branch cancels the older run (saves runners, avoids macOS queueing twice)
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Start the test databases (MariaDB 11 on 4307, MySQL 8.4 on 4308)
+        run: |
+          docker compose -f dev/docker-compose.yml up -d
+          # the port answers before the seed script has finished: wait until its last table is readable over TCP
+          for i in $(seq 1 90); do
+            if docker exec dbtools-test-mariadb mariadb -h127.0.0.1 -uroot -pdbtools -e "SELECT 1 FROM blog.posts LIMIT 1" >/dev/null 2>&1 \
+              && docker exec dbtools-test-mysql mysql -h127.0.0.1 -uroot -pdbtools -e "SELECT 1 FROM blog.posts LIMIT 1" >/dev/null 2>&1; then
+              echo "databases ready after ~$((i * 2))s"; exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f dev/docker-compose.yml logs --tail 40
+          echo "the test databases did not come up"; exit 1
+      - run: cargo test --manifest-path src-tauri/Cargo.toml
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+          - platform: windows-latest
+            args: ""
+          - platform: ubuntu-22.04
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: ${{ matrix.args }}
+          # only tag builds publish to a (draft) release; branch builds just keep artifacts
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+          releaseName: "db-tools ${{ github.ref_name }}"
+          releaseDraft: true
+          prerelease: false
+          releaseBody: |
+            IntelliJ-style MySQL / MariaDB client for macOS, Windows and Linux. See the README for features.
+
+            ## Download
+            - **macOS** (Apple Silicon and Intel): `db-tools_*_universal.dmg`
+            - **Windows**: `db-tools_*_x64-setup.exe` or `db-tools_*_x64_en-US.msi`
+            - **Linux**: `db-tools_*_amd64.AppImage` or `db-tools_*_amd64.deb`
+
+            ## First launch (unsigned builds)
+            These builds are not code-signed yet.
+            - **macOS**: if it says the app can't be opened, right-click the app → **Open**, or run
+              `xattr -dr com.apple.quarantine /Applications/db-tools.app`
+            - **Windows**: on the SmartScreen prompt choose **More info → Run anyway**
+            - **Linux (AppImage)**: `chmod +x db-tools_*.AppImage`
+
+            Passwords are kept in the OS keychain. On Linux this needs a Secret Service provider
+            (GNOME Keyring, KWallet); without one, leave "Save password" off and type it when connecting.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-tools-${{ matrix.platform }}
+          path: |
+            src-tauri/target/**/release/bundle/**/*.dmg
+            src-tauri/target/**/release/bundle/**/*.msi
+            src-tauri/target/**/release/bundle/**/*.exe
+            src-tauri/target/**/release/bundle/**/*.AppImage
+            src-tauri/target/**/release/bundle/**/*.deb
+          if-no-files-found: ignore
