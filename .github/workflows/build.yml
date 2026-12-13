@@ -48,7 +48,19 @@ jobs:
           done
           docker compose -f dev/docker-compose.yml logs --tail 40
           echo "the test databases did not come up"; exit 1
-      - run: cargo test --manifest-path src-tauri/Cargo.toml
+      - name: Backend tests
+        run: |
+          set -o pipefail
+          cargo test --manifest-path src-tauri/Cargo.toml 2>&1 | tee cargo-test.log
+      - name: Show what failed
+        if: failure()
+        run: |
+          # the failing tests and their messages, on the run page (annotation + summary) instead of deep in the log
+          [ -f cargo-test.log ] || exit 0
+          grep -E -A4 "panicked at|^error(\[|:)|^test .* FAILED|^test result: FAILED" cargo-test.log | head -60 > failed.txt || true
+          { echo '### cargo test'; echo '```'; cat failed.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          msg=$(sed -e 's/%/%25/g' failed.txt | awk '{ printf "%s%%0A", $0 }')
+          echo "::error title=cargo test::$msg"
 
   build:
     needs: test
